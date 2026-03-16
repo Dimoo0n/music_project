@@ -1,0 +1,21 @@
+.PHONY: lint lint-fix format typecheck check install-dev
+
+install-dev:
+	pip install ruff mypy pre-commit types-passlib
+	pre-commit install
+	@echo "Інструменти встановлено, pre-commit хуки активовано"
+
+lint:
+	ruff check src/
+
+lint-fix:
+	ruff check --fix src/
+
+format:
+	ruff format src/
+
+typecheck:
+	mypy src/
+
+check: format lint typecheck
+	@echo "Всі перевірки пройдено"
