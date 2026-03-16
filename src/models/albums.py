@@ -12,24 +12,23 @@ if TYPE_CHECKING:
 
 
 class AlbumsModel(Model):
-    __tablename__ = 'albums'
+    __tablename__ = "albums"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     img_url: Mapped[str | None] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=func.now())
 
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id",
-                                                    ondelete="CASCADE"))
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     user: Mapped["UsersModel"] = relationship(back_populates="albums")
 
-    songs: Mapped[list["SongsModel"]] = relationship(back_populates="album",
-                                                     cascade="all, delete-orphan",
-                                                     lazy="selectin")
+    songs: Mapped[list["SongsModel"]] = relationship(
+        back_populates="album", cascade="all, delete-orphan", lazy="selectin"
+    )
 
     liked_by: Mapped[list["UsersModel"]] = relationship(
-        secondary="albums_users_liked",
-        back_populates="albums_users_liked")
+        secondary="albums_users_liked", back_populates="albums_users_liked"
+    )
 
     @property
     def album_type(self) -> str:
@@ -40,5 +39,3 @@ class AlbumsModel(Model):
             return "Mini-Album"
         else:
             return "Album"
-
-

@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class PlaylistsModel(Model):
-    __tablename__ = 'playlists'
+    __tablename__ = "playlists"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
@@ -20,16 +20,16 @@ class PlaylistsModel(Model):
     img_url: Mapped[str | None] = mapped_column(String(200))
     description: Mapped[str | None] = mapped_column(String(200))
 
-    user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
-    user: Mapped["UsersModel"] = relationship(back_populates='playlists')
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    user: Mapped["UsersModel"] = relationship(back_populates="playlists")
 
     songs: Mapped[list["SongsModel"]] = relationship(
-        secondary='playlists_songs',
-        back_populates='playlists'
+        secondary="playlists_songs", back_populates="playlists"
     )
     liked_by: Mapped[list["UsersModel"]] = relationship(
-        secondary="playlists_users_liked",
-        back_populates="playlists_users_liked")
+        secondary="playlists_users_liked", back_populates="playlists_users_liked"
+    )
+
 
 playlists_songs = Table(
     "playlists_songs",

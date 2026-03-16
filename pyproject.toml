@@ -43,6 +43,7 @@ ignore = [
     "S101",    # Use of `assert` (needed in tests)
     "B008",    # Do not perform function calls in default arguments (FastAPI Depends pattern)
     "ANN401",  # Dynamically typed expressions (Any) are disallowed
+    "ANN201",  # FastAPI визначає тип через response_model у декораторі
 ]
 
 # Allow autofix for all enabled rules (when `--fix` is used)

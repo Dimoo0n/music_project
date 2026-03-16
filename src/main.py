@@ -15,7 +15,8 @@ async def lifespan(app: FastAPI):
     print("Добавлено")
     yield
 
-app = FastAPI()#(lifespan=lifespan)
+
+app = FastAPI()  # (lifespan=lifespan)
 
 app.include_router(api_router, prefix="/api")
 

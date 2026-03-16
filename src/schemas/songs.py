@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class SongBase(BaseModel):
     name: Annotated[str, Field(max_length=100)]
     audio_url: Annotated[str, Field(max_length=200)]
-    duration: int # seconds
+    duration: int  # seconds
 
 
 class SongCreate(SongBase):

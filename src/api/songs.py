@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,15 +13,16 @@ router = APIRouter()
 
 @router.post("/", response_model=SongRead, status_code=status.HTTP_201_CREATED)
 async def create_song(
-        song_data: SongCreate,
-        current_user: UsersModel = Depends(get_current_active_user),
-        db: AsyncSession = Depends(get_db)
+    song_data: SongCreate,
+    current_user: UsersModel = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Create a new song"""
-    flag = False
     # Verify album exists and belongs to user if album_id is provided
     if song_data.album_id is not None:
-        result = await db.execute(select(AlbumsModel).where(AlbumsModel.id == song_data.album_id))
+        result = await db.execute(
+            select(AlbumsModel).where(AlbumsModel.id == song_data.album_id)
+        )
         album = result.scalar_one_or_none()
 
         if not album:
@@ -31,10 +31,8 @@ async def create_song(
         if album.user_id != current_user.id:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Album does not belong to you"
+                detail="Album does not belong to you",
             )
-
-
 
     new_song = SongsModel(
         name=song_data.name,
@@ -44,7 +42,6 @@ async def create_song(
         listeners_count=0,
     )
 
-
     db.add(new_song)
     await db.commit()
     await db.refresh(new_song)
@@ -53,15 +50,16 @@ async def create_song(
 
 
 @router.get("/", response_model=list[SongRead])
-async def get_songs(
-        skip: int = 0,
-        limit: int = 20,
-        db: AsyncSession = Depends(get_db)
-):
+async def get_songs(skip: int = 0, limit: int = 20, db: AsyncSession = Depends(get_db)):
     """Get list of songs"""
     query = select(SongsModel)
 
-    query = query.options(selectinload(SongsModel.album)).offset(skip).limit(limit).order_by(SongsModel.created_at.desc())
+    query = (
+        query.options(selectinload(SongsModel.album))
+        .offset(skip)
+        .limit(limit)
+        .order_by(SongsModel.created_at.desc())
+    )
     result = await db.execute(query)
     songs = result.scalars().all()
 
@@ -71,7 +69,11 @@ async def get_songs(
 @router.get("/{song_id}", response_model=SongRead)
 async def get_song(song_id: int, db: AsyncSession = Depends(get_db)):
     """Get song by ID"""
-    result = await db.execute(select(SongsModel).options(selectinload(SongsModel.album)).where(SongsModel.id == song_id))
+    result = await db.execute(
+        select(SongsModel)
+        .options(selectinload(SongsModel.album))
+        .where(SongsModel.id == song_id)
+    )
     song = result.scalar_one_or_none()
 
     if not song:
@@ -82,12 +84,11 @@ async def get_song(song_id: int, db: AsyncSession = Depends(get_db)):
 
 @router.delete("/{song_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_song(
-        song_id: int,
-        current_user: UsersModel = Depends(get_current_active_user),
-        db: AsyncSession = Depends(get_db)
+    song_id: int,
+    current_user: UsersModel = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Delete song"""
-    flag = False
     result = await db.execute(select(SongsModel).where(SongsModel.id == song_id))
     song = result.scalar_one_or_none()
 
@@ -98,13 +99,14 @@ async def delete_song(
     if song.album.user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not authorized to delete this song"
+            detail="Not authorized to delete this song",
         )
 
     await db.delete(song)
     await db.commit()
 
     return None
+
 
 """Для поля прослушивания, шоб сортировать дальше"""
 # @router.post("/{song_id}/play", response_model=SongRead)

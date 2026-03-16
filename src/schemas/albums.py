@@ -8,6 +8,7 @@ class AlbumBase(BaseModel):
     name: Annotated[str, Field(max_length=100)]
     img_url: Annotated[str | None, Field(max_length=200)] = None
 
+
 class AlbumCreate(AlbumBase):
     pass
 

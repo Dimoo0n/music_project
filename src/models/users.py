@@ -12,15 +12,16 @@ if TYPE_CHECKING:
 
 password_hash = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
+
 class GendersModel(Model):
-    __tablename__ = 'genders'
+    __tablename__ = "genders"
 
     gender: Mapped[str] = mapped_column(String(50), primary_key=True)
-    users: Mapped[list["UsersModel"]] = relationship(back_populates = "gender")
+    users: Mapped[list["UsersModel"]] = relationship(back_populates="gender")
 
 
 class CountriesModel(Model):
-    __tablename__ = 'countries'
+    __tablename__ = "countries"
 
     country: Mapped[str] = mapped_column(String(100), primary_key=True)
     users: Mapped[list["UsersModel"]] = relationship(back_populates="country")
@@ -32,8 +33,9 @@ class CountriesModel(Model):
 #     album_type: Mapped[str] = mapped_column(String(20), primary_key=True)
 #     albums: Mapped[List["AlbumsModel"]] = relationship(back_populates="album_type")
 
+
 class UsersModel(Model):
-    __tablename__ = 'users'
+    __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(50))
@@ -44,21 +46,23 @@ class UsersModel(Model):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     img_url: Mapped[str | None] = mapped_column(String(200))
 
-    gender_name: Mapped[str | None] = mapped_column(ForeignKey('genders.gender', ondelete="SET NULL"))
-    country_name: Mapped[str | None] = mapped_column(ForeignKey('countries.country', ondelete='SET NULL'))
-    gender: Mapped[GendersModel | None] = relationship(back_populates='users')
-    country: Mapped[CountriesModel | None] = relationship(back_populates='users')
+    gender_name: Mapped[str | None] = mapped_column(
+        ForeignKey("genders.gender", ondelete="SET NULL")
+    )
+    country_name: Mapped[str | None] = mapped_column(
+        ForeignKey("countries.country", ondelete="SET NULL")
+    )
+    gender: Mapped[GendersModel | None] = relationship(back_populates="users")
+    country: Mapped[CountriesModel | None] = relationship(back_populates="users")
 
-    albums: Mapped[list["AlbumsModel"]] = relationship(back_populates='user')
-    playlists: Mapped[list["PlaylistsModel"]] = relationship(back_populates='user')
+    albums: Mapped[list["AlbumsModel"]] = relationship(back_populates="user")
+    playlists: Mapped[list["PlaylistsModel"]] = relationship(back_populates="user")
 
     albums_users_liked: Mapped[list["AlbumsModel"]] = relationship(
-        secondary='albums_users_liked',
-        back_populates='liked_by'
+        secondary="albums_users_liked", back_populates="liked_by"
     )
     playlists_users_liked: Mapped[list["PlaylistsModel"]] = relationship(
-        secondary='playlists_users_liked',
-        back_populates='liked_by'
+        secondary="playlists_users_liked", back_populates="liked_by"
     )
 
     def verify_password(self, plain_password: str) -> bool:

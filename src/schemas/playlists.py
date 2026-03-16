@@ -18,7 +18,7 @@ class PlaylistCreate(PlaylistBase):
 
 
 class PlaylistUpdate(BaseModel):
-    name: Annotated[str,Field(max_length=100)] = None
+    name: Annotated[str, Field(max_length=100)] = None
     is_public: bool | None = None
     img_url: Annotated[str | None, Field(max_length=200)] = None
     description: Annotated[str | None, Field(max_length=200)] = None
@@ -37,12 +37,13 @@ class PlaylistAddSong(BaseModel):
 
 
 class PlaylistWithSongs(PlaylistRead):
-    songs: list['SongRead'] = []
+    songs: list["SongRead"] = []
 
     model_config = ConfigDict(from_attributes=True)
 
 
 class PlaylistRemoveSong(BaseModel):
     song_id: int
+
 
 PlaylistWithSongs.model_rebuild()

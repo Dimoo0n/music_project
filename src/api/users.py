@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
@@ -11,16 +10,20 @@ from src.schemas.users import Token, UserCreate, UserRead, UserUpdate
 
 router = APIRouter()
 
-@router.get('/', response_model=list[UserRead])
-async def get_users(db: AsyncSession = Depends(get_db),
-                        skip: int = 0, limit: int = 100,):
+
+@router.get("/", response_model=list[UserRead])
+async def get_users(
+    db: AsyncSession = Depends(get_db),
+    skip: int = 0,
+    limit: int = 100,
+):
 
     result = await db.execute(select(UsersModel).offset(skip).limit(limit))
     users = result.scalars().all()
     return users
 
 
-@router.get('/{user_id}', response_model=UserRead)
+@router.get("/{user_id}", response_model=UserRead)
 async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(UsersModel).where(UsersModel.id == user_id))
     user = result.scalar_one_or_none()
@@ -31,10 +34,12 @@ async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
     return user
 
 
-@router.post('/register/', response_model=UserRead)
+@router.post("/register/", response_model=UserRead)
 async def register_user(user_data: UserCreate, db: AsyncSession = Depends(get_db)):
 
-    find_email_in_db = await db.execute(select(UsersModel).where(UsersModel.email == user_data.email))
+    find_email_in_db = await db.execute(
+        select(UsersModel).where(UsersModel.email == user_data.email)
+    )
     res_email = find_email_in_db.scalar_one_or_none()
 
     if res_email:
@@ -56,10 +61,13 @@ async def register_user(user_data: UserCreate, db: AsyncSession = Depends(get_db
     return new_user
 
 
-
-@router.post('/login', response_model=Token)
-async def login_user(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(UsersModel).where(UsersModel.name == form_data.username))
+@router.post("/login", response_model=Token)
+async def login_user(
+    form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(UsersModel).where(UsersModel.name == form_data.username)
+    )
     user = result.scalar_one_or_none()
 
     if not user or not user.verify_password(form_data.password):
@@ -75,9 +83,9 @@ async def login_user(form_data: OAuth2PasswordRequestForm = Depends(), db: Async
 
 @router.put("/me", response_model=UserRead)
 async def update_current_user(
-        user_update: UserUpdate,
-        current_user: UsersModel = Depends(get_current_active_user),
-        db: AsyncSession = Depends(get_db)
+    user_update: UserUpdate,
+    current_user: UsersModel = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Update current user information"""
     if user_update.name is not None:
@@ -85,12 +93,14 @@ async def update_current_user(
     if user_update.email is not None:
         # Check if email is already taken
         result = await db.execute(
-            select(UsersModel).where(UsersModel.email == user_update.email, UsersModel.id != current_user.id)
+            select(UsersModel).where(
+                UsersModel.email == user_update.email, UsersModel.id != current_user.id
+            )
         )
         if result.scalar_one_or_none():
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Email already registered"
+                detail="Email already registered",
             )
         current_user.email = user_update.email
     if user_update.img_url is not None:

@@ -14,4 +14,4 @@ api_router.include_router(albums_router, prefix="/albums", tags=["albums"])
 api_router.include_router(songs_router, prefix="/songs", tags=["songs"])
 api_router.include_router(playlists_router, prefix="/playlists", tags=["playlists"])
 
-__all__ = ['api_router']
+__all__ = ["api_router"]

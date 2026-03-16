@@ -5,7 +5,9 @@ from src.database import Model
 playlists_users_liked = Table(
     "playlists_users_liked",
     Model.metadata,
-    Column("playlist_id", ForeignKey("playlists.id", ondelete="CASCADE"), primary_key=True),
+    Column(
+        "playlist_id", ForeignKey("playlists.id", ondelete="CASCADE"), primary_key=True
+    ),
     Column("user_id", ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
 )
 albums_users_liked = Table(

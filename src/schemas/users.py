@@ -24,15 +24,15 @@ class UserBase(BaseModel):
     gender_name: Annotated[str, Field(max_length=50)]
     country_name: Annotated[str, Field(max_length=100)]
 
-    @field_validator('date_of_birth')
+    @field_validator("date_of_birth")
     @classmethod
     def check_age(cls, value: date) -> date:
         today = date.today()
         if value >= today:
-            raise ValueError('Birthday cannot be in future')
+            raise ValueError("Birthday cannot be in future")
         age = (today - value).days // 365
         if age < 13:
-            raise ValueError('Registration allowed only greater 13 years old')
+            raise ValueError("Registration allowed only greater 13 years old")
         return value
 
 
@@ -63,9 +63,8 @@ class UserLogin(BaseModel):
 
 class Token(BaseModel):
     access_token: str
-    token_type: str = "bearer"
+    token_type: str = "bearer" # noqa: S105
 
 
 class TokenData(BaseModel):
     username: str | None = None
-
