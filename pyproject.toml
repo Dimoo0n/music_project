@@ -1,0 +1,65 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+# Files and directories to exclude
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "*.egg-info",
+    "dist",
+    "build",
+    "migrations",
+    ".mypy_cache",
+    ".ruff_cache",
+]
+
+[tool.ruff.lint]
+# E, W  - pycodestyle (PEP 8 style)
+# F     - pyflakes (logical errors)
+# I     - isort (import sorting)
+# N     - pep8-naming (naming conventions)
+# UP    - pyupgrade (modern Python syntax)
+# B     - flake8-bugbear (common bugs)
+# S     - flake8-bandit (security)
+# ANN   - flake8-annotations (type hints)
+# ASYNC - flake8-async (async best practices)
+select = ["E",
+    "W",
+    "F",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "S",
+    "ANN",
+    "ASYNC"]
+
+# Rules to ignore
+ignore = [
+    "ANN101",  # Missing type annotation for `self`
+    "ANN102",  # Missing type annotation for `cls`
+    "S101",    # Use of `assert` (needed in tests)
+    "B008",    # Do not perform function calls in default arguments (FastAPI Depends pattern)
+    "ANN401",  # Dynamically typed expressions (Any) are disallowed
+]
+
+# Allow autofix for all enabled rules (when `--fix` is used)
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+# Tests can use assert and don't need full type annotations
+"tests/**/*.py" = ["S101", "ANN"]
+# Migrations are auto-generated
+"migrations/**/*.py" = ["ALL"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
