@@ -1,10 +1,11 @@
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, ForeignKey, Date, Boolean, Table, Column, DateTime, func
-from datetime import date, datetime, timezone
-from typing import List, TYPE_CHECKING
-from src.database import Model
+from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from passlib.context import CryptContext
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, String, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from src.database import Model
 
 if TYPE_CHECKING:
     from src.models import AlbumsModel, PlaylistsModel
@@ -15,14 +16,14 @@ class GendersModel(Model):
     __tablename__ = 'genders'
 
     gender: Mapped[str] = mapped_column(String(50), primary_key=True)
-    users: Mapped[List["UsersModel"]] = relationship(back_populates = "gender")
+    users: Mapped[list["UsersModel"]] = relationship(back_populates = "gender")
 
 
 class CountriesModel(Model):
     __tablename__ = 'countries'
 
     country: Mapped[str] = mapped_column(String(100), primary_key=True)
-    users: Mapped[List["UsersModel"]] = relationship(back_populates="country")
+    users: Mapped[list["UsersModel"]] = relationship(back_populates="country")
 
 
 # class AlbumTypesModel(Model):
@@ -48,14 +49,14 @@ class UsersModel(Model):
     gender: Mapped[GendersModel | None] = relationship(back_populates='users')
     country: Mapped[CountriesModel | None] = relationship(back_populates='users')
 
-    albums: Mapped[List["AlbumsModel"]] = relationship(back_populates='user')
-    playlists: Mapped[List["PlaylistsModel"]] = relationship(back_populates='user')
+    albums: Mapped[list["AlbumsModel"]] = relationship(back_populates='user')
+    playlists: Mapped[list["PlaylistsModel"]] = relationship(back_populates='user')
 
-    albums_users_liked: Mapped[List["AlbumsModel"]] = relationship(
+    albums_users_liked: Mapped[list["AlbumsModel"]] = relationship(
         secondary='albums_users_liked',
         back_populates='liked_by'
     )
-    playlists_users_liked: Mapped[List["PlaylistsModel"]] = relationship(
+    playlists_users_liked: Mapped[list["PlaylistsModel"]] = relationship(
         secondary='playlists_users_liked',
         back_populates='liked_by'
     )

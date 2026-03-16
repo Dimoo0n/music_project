@@ -1,16 +1,13 @@
-from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select, and_, insert, delete
+from sqlalchemy import and_, delete, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.api.auth import get_current_active_user
 from src.database import get_db
-from src.models import UsersModel, AlbumsModel
-from src.models import albums_users_liked
-
-from src.schemas.albums import AlbumRead, AlbumCreate, AlbumUpdate
+from src.models import AlbumsModel, UsersModel, albums_users_liked
+from src.schemas.albums import AlbumCreate, AlbumRead, AlbumUpdate
 
 router = APIRouter()
 
@@ -95,7 +92,7 @@ async def delete_album(
     return None
 
 
-@router.get('/', response_model=List[AlbumRead])
+@router.get('/', response_model=list[AlbumRead])
 async def get_all_albums(db: AsyncSession = Depends(get_db),
                          skip: int = 0, limit: int = 100):
     result = await db.execute(select(AlbumsModel).options(selectinload(AlbumsModel.songs)).offset(skip).limit(limit))
@@ -113,7 +110,7 @@ async def get_album_id(album_id: int, db: AsyncSession = Depends(get_db)):
     return album
 
 
-@router.get('/user_albums/{user_id}', response_model=List[AlbumRead])
+@router.get('/user_albums/{user_id}', response_model=list[AlbumRead])
 async def get_albums_by_user_id(current_user: UsersModel = Depends(get_current_active_user), db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(AlbumsModel).options(selectinload(AlbumsModel.songs)).where(AlbumsModel.user_id == current_user.id))
     albums = result.scalars().all()

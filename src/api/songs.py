@@ -1,14 +1,13 @@
-from typing import List
 
-from fastapi import APIRouter, Depends, status, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.api.auth import get_current_active_user
 from src.database import get_db
-from src.models import UsersModel, AlbumsModel, SongsModel
-from src.schemas.songs import SongRead, SongCreate
+from src.models import AlbumsModel, SongsModel, UsersModel
+from src.schemas.songs import SongCreate, SongRead
 
 router = APIRouter()
 
@@ -53,7 +52,7 @@ async def create_song(
     return new_song
 
 
-@router.get("/", response_model=List[SongRead])
+@router.get("/", response_model=list[SongRead])
 async def get_songs(
         skip: int = 0,
         limit: int = 20,

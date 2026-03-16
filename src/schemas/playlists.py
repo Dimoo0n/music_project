@@ -1,6 +1,7 @@
-from datetime import date, datetime
-from typing import Optional, List, Annotated
-from pydantic import BaseModel, Field, ConfigDict
+from datetime import datetime
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from src.schemas.songs import SongRead
 
@@ -36,7 +37,7 @@ class PlaylistAddSong(BaseModel):
 
 
 class PlaylistWithSongs(PlaylistRead):
-    songs: List['SongRead'] = []
+    songs: list['SongRead'] = []
 
     model_config = ConfigDict(from_attributes=True)
 

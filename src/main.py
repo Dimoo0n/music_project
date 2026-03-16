@@ -4,7 +4,7 @@ import uvicorn
 from fastapi import FastAPI
 
 from src.api import api_router
-from src.database import drop_all, create_tables
+from src.database import create_tables, drop_all
 
 
 @asynccontextmanager

@@ -1,4 +1,3 @@
-from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
@@ -8,11 +7,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.api.auth import create_access_token, get_current_active_user
 from src.database import get_db
 from src.models import UsersModel
-from src.schemas.users import UserRead, UserCreate, Token, UserUpdate
+from src.schemas.users import Token, UserCreate, UserRead, UserUpdate
 
 router = APIRouter()
 
-@router.get('/', response_model=List[UserRead])
+@router.get('/', response_model=list[UserRead])
 async def get_users(db: AsyncSession = Depends(get_db),
                         skip: int = 0, limit: int = 100,):
 

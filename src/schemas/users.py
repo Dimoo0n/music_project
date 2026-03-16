@@ -1,6 +1,7 @@
-from typing import Annotated
-from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 from datetime import date, datetime
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class GenderBase(BaseModel):

@@ -1,7 +1,17 @@
-from .users import UserRead, UserCreate, UserLogin, UserUpdate, GenderBase, AlbumTypeBase, CountryBase, Token, TokenData
-from .albums import AlbumCreate, AlbumUpdate, AlbumBase, AlbumRead
+from .albums import AlbumBase, AlbumCreate, AlbumRead, AlbumUpdate
+from .playlists import PlaylistAddSong, PlaylistCreate, PlaylistRead, PlaylistUpdate
 from .songs import SongCreate, SongRead
-from .playlists import PlaylistCreate, PlaylistUpdate, PlaylistAddSong, PlaylistRead
+from .users import (
+    AlbumTypeBase,
+    CountryBase,
+    GenderBase,
+    Token,
+    TokenData,
+    UserCreate,
+    UserLogin,
+    UserRead,
+    UserUpdate,
+)
 
 __all__ = [
     'UserCreate', 'UserUpdate', 'UserLogin', 'Token', 'TokenData',

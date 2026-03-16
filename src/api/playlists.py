@@ -1,21 +1,29 @@
-from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select, and_, insert, delete
+from sqlalchemy import and_, delete, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.api.auth import get_current_active_user
 from src.database import get_db
-from src.models import PlaylistsModel, UsersModel, AlbumsModel, SongsModel, playlists_users_liked
-
+from src.models import (
+    PlaylistsModel,
+    SongsModel,
+    UsersModel,
+    playlists_users_liked,
+)
 from src.schemas.albums import AlbumRead
-from src.schemas.playlists import PlaylistRead, PlaylistCreate, PlaylistUpdate, PlaylistWithSongs, PlaylistAddSong
-from src.schemas.songs import SongRead
+from src.schemas.playlists import (
+    PlaylistAddSong,
+    PlaylistCreate,
+    PlaylistRead,
+    PlaylistUpdate,
+    PlaylistWithSongs,
+)
 
 router = APIRouter()
 
-@router.get('/', response_model=List[PlaylistRead])
+@router.get('/', response_model=list[PlaylistRead])
 async def get_all_playlists(db: AsyncSession = Depends(get_db),
                          skip: int = 0, limit: int = 100):
     result = await db.execute(select(PlaylistsModel).offset(skip).limit(limit))
@@ -33,7 +41,7 @@ async def get_playlist_by_id(playlist_id: int, db: AsyncSession = Depends(get_db
     return playlist
 
 
-@router.get('/user_playlists/{user_id}', response_model=List[AlbumRead])
+@router.get('/user_playlists/{user_id}', response_model=list[AlbumRead])
 async def get_playlists_by_user_id(current_user: UsersModel = Depends(get_current_active_user), db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(PlaylistsModel).where(PlaylistsModel.user_id == current_user.id))
     playlists = result.scalars().all()

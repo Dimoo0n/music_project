@@ -1,13 +1,13 @@
-from datetime import datetime, timezone
-from typing import List, TYPE_CHECKING
+from datetime import datetime
+from typing import TYPE_CHECKING
 
-from sqlalchemy import String, Boolean, DateTime, ForeignKey, Column, Table, func
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, String, Table, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.database import Model
 
 if TYPE_CHECKING:
-    from src.models import UsersModel, SongsModel
+    from src.models import SongsModel, UsersModel
 
 
 class PlaylistsModel(Model):
@@ -23,11 +23,11 @@ class PlaylistsModel(Model):
     user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
     user: Mapped["UsersModel"] = relationship(back_populates='playlists')
 
-    songs: Mapped[List["SongsModel"]] = relationship(
+    songs: Mapped[list["SongsModel"]] = relationship(
         secondary='playlists_songs',
         back_populates='playlists'
     )
-    liked_by: Mapped[List["UsersModel"]] = relationship(
+    liked_by: Mapped[list["UsersModel"]] = relationship(
         secondary="playlists_users_liked",
         back_populates="playlists_users_liked")
 

@@ -1,8 +1,9 @@
 from fastapi import APIRouter
-from .users import router as users_router
+
 from .albums import router as albums_router
-from .songs import router as songs_router
 from .playlists import router as playlists_router
+from .songs import router as songs_router
+from .users import router as users_router
 
 # Create main API router
 api_router = APIRouter()
