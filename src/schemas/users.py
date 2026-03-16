@@ -1,4 +1,4 @@
-from typing import Annotated, Optional
+from typing import Annotated
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict
 from datetime import date, datetime
 
@@ -28,10 +28,10 @@ class UserBase(BaseModel):
     def check_age(cls, value: date) -> date:
         today = date.today()
         if value >= today:
-            raise ValueError(f'Birthday cannot be in future')
+            raise ValueError('Birthday cannot be in future')
         age = (today - value).days // 365
         if age < 13:
-            raise ValueError(f'Registration allowed only greater 13 years old')
+            raise ValueError('Registration allowed only greater 13 years old')
         return value
 
 
