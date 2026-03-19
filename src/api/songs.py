@@ -66,9 +66,29 @@ async def get_songs(skip: int = 0, limit: int = 20, db: AsyncSession = Depends(g
     return songs
 
 
-@router.get("/{song_id}", response_model=SongRead)
-async def get_song(song_id: int, db: AsyncSession = Depends(get_db)):
-    """Get song by ID"""
+@router.get("/{song_id}",
+            response_model=SongRead,
+            summary="Отримати пісню за ID",
+            description=(
+                    "Повертає детальну інформацію про одну пісню за її унікальним ID. "
+                    "Включає URL обкладинки, успадкований від альбому. "
+                    "Ендпоінт публічний — автентифікація не потрібна."
+            ),
+)
+async def get_song(song_id: int, db: AsyncSession = Depends(get_db)) -> SongRead:
+    """
+    Повертає одну пісню за її ID.
+
+    Args:
+        db (AsyncSession): Async-сесія БД.
+        song_id (int): Унікальний ID пісні.
+
+    Returns:
+        SongRead: Дані пісні, включаючи ``img_url`` від пов'язаного альбому.
+
+    Raises:
+        HTTPException: 404, якщо пісню з таким ID не знайдено.
+    """
     result = await db.execute(
         select(SongsModel)
         .options(selectinload(SongsModel.album))
