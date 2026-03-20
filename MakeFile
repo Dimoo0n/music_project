@@ -1,7 +1,8 @@
-.PHONY: lint lint-fix format typecheck check install-dev
+.PHONY: lint lint-fix format typecheck check install-dev test docs-lint docs-build
 
 install-dev:
-	pip install ruff mypy pre-commit types-passlib
+	pip install ruff mypy pre-commit types-passlib doc8 pytest sphinx furo \
+		myst-parser sphinx-copybutton sphinx-autodoc-typehints
 	pre-commit install
 	@echo "Інструменти встановлено, pre-commit хуки активовано"
 
@@ -16,6 +17,16 @@ format:
 
 typecheck:
 	mypy src/
+
+test:
+	pytest
+
+docs-lint:
+	doc8 docs/source
+	sphinx-build -n -W --keep-going -b html docs/source docs/build/html
+
+docs-build:
+	sphinx-build -b html docs/source docs/build/html
 
 check: format lint typecheck
 	@echo "Всі перевірки пройдено"
