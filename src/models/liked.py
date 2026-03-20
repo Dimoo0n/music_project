@@ -10,6 +10,7 @@ playlists_users_liked = Table(
     ),
     Column("user_id", ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
 )
+
 albums_users_liked = Table(
     "albums_users_liked",
     Model.metadata,
