@@ -1,0 +1,11 @@
+# Procfile — визначення процесів для Foreman / Honcho / Overmind
+#
+# Production:  foreman start -f Procfile
+# Dev:         foreman start -f Procfile.dev
+# Або:         honcho start
+#
+# Встановлення Foreman:  gem install foreman
+# Встановлення Honcho:   pip install honcho
+# Встановлення Overmind: brew install overmind  (macOS)
+
+web: uvicorn src.main:app --host 127.0.0.1 --port ${PORT:-8000} --workers ${WEB_WORKERS:-2} --log-level warning

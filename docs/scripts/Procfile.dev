@@ -1,0 +1,6 @@
+# Procfile.dev — процеси для локальної розробки
+#
+# Використання: foreman start -f Procfile.dev
+#               honcho start -f Procfile.dev
+
+web: uvicorn src.main:app --host 127.0.0.1 --port ${PORT:-8000} --reload --reload-dir src --log-level info
