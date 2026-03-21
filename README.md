@@ -15,22 +15,120 @@
 - `src/database.py` — база даних і сесії.
 - `src/config.py` — конфігурація.
 
-## Встановлення
+## Покрокова інструкція для розробника
 
-1. Потрібно спочатку створити і активувати віртуальне середовище.
-2. Далі встановити залежності:
-```console
-$ pip install -r requirements.txt
+Передбачається свіжа ОС без жодного встановленого ПЗ.
+
+
+### Крок 1 — Встановлення необхідного ПЗ
+
+Windows:
+
+Завантажте інсталятор з python.org/downloads.
+
+macOS:
 ```
-3. Створити папку .env і додати свої значення(або ж скопіювати ці) 
-```console
-# Database
+bashbrew install python@3.11
+```
+
+Ubuntu / Debian:
+```
+bashsudo apt update && sudo apt install -y python3.11 python3.11-venv python3-pip
+```
+
+#### Git
+
+Windows: 
+
+Завантажте з git-scm.com і встановіть з налаштуваннями за замовчуванням.
+
+macOS: 
+
+brew install git
+
+Ubuntu / Debian: 
+
+sudo apt install -y git
+
+### Крок 2 — Клонування репозиторію
+```
+bashgit clone https://github.com/Dimoo0n/music_project.git
+cd music_project
+```
+
+### Крок 3 — Налаштування віртуального середовища
+Ізольоване середовище гарантує, що пакети проєкту не конфліктуватимуть з іншими Python-проєктами на машині.
+
+Linux / macOS:
+```
+bashpython3 -m venv .venv
+source .venv/bin/activate
+```
+
+Windows (cmd):
+```
+cmdpython -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+Після активації у рядку терміналу з'явиться префікс (.venv). Усі наступні команди виконуються всередині активованого середовища.
+
+
+### Крок 4 — Встановлення залежностей
+```
+bashpip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Крок 5 — Налаштування змінних середовища
+
+Створіть файл .env у корені проєкту:
+
+Linux / macOS:
+```
+bashtouch .env
+```
+
+Windows (PowerShell):
+```
+
+powershellNew-Item .env -ItemType File
+```
+
+Відкрийте .env у будь-якому текстовому редакторі та додайте:
+
+```
+#База даних — SQLite-файл у корені проєкту
 DB_URL=sqlite+aiosqlite:///./db.sqlite3
 
-# Auth
+# Секретний ключ для підпису JWT-токенів
 SECRET_KEY=long-random-string
 ```
-## Git Hooks
+
+### Крок 6 — Ініціалізація бази даних
+
+Проєкт використовує Alembic для управління міграціями. Команда нижче застосує всі існуючі міграції та створить структуру БД:
+```
+bashalembic upgrade head
+```
+
+Після виконання у корені проєкту з'явиться файл db.sqlite3.
+
+### Крок 7 — Запуск у режимі розробки
+```
+bashuvicorn src.main:app --reload
+```
+
+Сервер стартує за адресою: http://127.0.0.1:8000
+
+### Крок 8 — Перевірка роботи
+Після запуску відкрийте у браузері:
+Ресурс
+
+- Swagger UI (інтерактивна документація) - http://127.0.0.1:8000/docs
+- ReDoc - http://127.0.0.1:8000/redoc
+- OpenAPI JSON - http://127.0.0.1:8000/openapi.json
+
  
 Pre-commit хуки автоматично запускають лінтер перед кожним `git commit`.
 
